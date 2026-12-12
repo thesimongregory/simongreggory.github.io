@@ -1,695 +1,279 @@
 <!DOCTYPE html>
-<html lang="en-US" dir="ltr">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EVSAFE Engineering Services | EV charging for Filipino homes and businesses</title>
+<meta name="description" content="EVSAFE supplies, installs, tests and maintains EV chargers for homes, businesses and dealerships across the Philippines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#122966;--deep:#0b1c4a;--green:#15803d;--blue:#1a56db;--mist:#f2f7fb;--ink:#1d2433;--line:#dbe4ee}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:17px;background:#fff}
+h1,h2,h3{font-family:Raleway,system-ui,sans-serif;color:var(--navy);line-height:1.15}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;background:var(--green);color:#fff;font:800 16px Raleway,sans-serif;padding:14px 26px;border:0;cursor:pointer;text-decoration:none}
+.btn:hover{background:#116a32}
+.btn.ghost{background:transparent;border:2px solid #fff}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+/* top bar */
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+.top img{height:64px;width:auto}
+.top .info{display:flex;align-items:center;gap:24px;font-size:15px}
+.top .phone{font:800 20px Raleway,sans-serif;color:var(--navy);text-decoration:none}
+nav a{text-decoration:none;font-weight:600;margin-left:18px;color:var(--navy)}
+nav a:hover{color:var(--green)}
+/* hero */
+.hero{position:relative;background:var(--deep);color:#fff;overflow:hidden;padding:56px 0}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 52%,rgba(21,128,61,.85) 52.2%,rgba(21,128,61,.85) 55%,transparent 55.2%,transparent 58%,rgba(26,86,219,.55) 58.2%,rgba(26,86,219,.55) 59.5%,transparent 59.7%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(34px,5vw,56px);font-weight:800;margin-bottom:18px}
+.hero p{font-size:19px;max-width:520px;margin-bottom:26px;color:#dbe6ff}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+.hero .shot{background:#fff;padding:8px;max-width:420px}
+.card{background:#fff;color:var(--ink);padding:28px;border-top:6px solid var(--green)}
+.card h2{font-size:24px;margin-bottom:16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #b8c4d4;background:#fff;margin-top:4px;border-radius:0}
+.card .btn{width:100%;margin-top:6px}
+.note{font-size:14px;color:#5b6678;margin-top:10px}
+/* sections */
+section{padding:72px 0}
+.head{max-width:640px;margin-bottom:40px}
+.head.c{margin-left:auto;margin-right:auto;text-align:center}
+.head h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.head p{color:#4a5568}
+.trust{background:var(--navy);color:#fff;padding:22px 0}
+.trust .wrap{display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap;font:800 19px Raleway,sans-serif}
+.trust span{display:flex;align-items:center;gap:10px}
+.trust img{width:28px;filter:brightness(0) invert(1)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 32px}
+.svc{display:flex;gap:18px}
+.dot{flex:none;width:68px;height:68px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.dot img{width:32px;filter:brightness(0) invert(1)}
+.dot.g{background:var(--green)}
+.svc h3{font-size:20px;margin-bottom:6px}
+.svc p{font-size:16px;color:#4a5568}
+.dark{background:var(--deep);color:#fff}
+.dark h2,.dark h3{color:#fff}
+.dark .head p{color:#b9c8ee}
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.prod{background:#fff;color:var(--ink)}
+.prod img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f2f7fb}
+.prod div{padding:16px}
+.prod h3{color:var(--navy);font-size:18px;margin-bottom:4px}
+.prod p{font-size:15px;color:#4a5568}
+.plugs{margin-top:32px;background:#fff;padding:14px;max-width:560px}
+.plugs-h{margin-top:32px;font:800 20px Raleway,sans-serif}
+.serve{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.serve div{background:var(--mist);padding:26px;text-align:center;border-bottom:4px solid var(--green)}
+.serve img{width:40px;margin:0 auto 12px}
+.serve h3{font-size:18px;margin-bottom:6px}
+.serve p{font-size:15px;color:#4a5568}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.about p{margin-bottom:14px}
+.mv{display:grid;gap:16px}
+.mv div{border-left:5px solid var(--green);background:var(--mist);padding:18px 20px}
+.mv h3{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.mv img{width:24px}
+.vals{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;font-size:16px}
+.vals li::before{content:"✓ ";color:var(--green);font-weight:800}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+.steps li{list-style:none;background:#fff;padding:22px 18px;border-top:4px solid var(--green);counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:800 30px Raleway,sans-serif;color:var(--green);margin-bottom:6px}
+.steps h3{font-size:18px;margin-bottom:6px}
+.steps p{font-size:15px;color:#4a5568}
+.call{position:relative;color:#fff;text-align:center;background:linear-gradient(rgba(11,28,74,.88),rgba(11,28,74,.88)),url(assets/images/hero-charging-station.png) center/cover}
+.call h2{color:#fff;font-size:clamp(28px,4vw,42px);margin-bottom:10px}
+.call p{color:#dbe6ff;margin-bottom:20px}
+.call .phone{display:block;font:800 clamp(30px,6vw,56px) Raleway,sans-serif;color:#fff;text-decoration:none;margin-bottom:22px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.contact ul{list-style:none;padding:0}
+.contact li{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px;color:#e6edff}
+.contact li img{width:24px;filter:brightness(0) invert(1);margin-top:3px}
+.contact .card{border-top-color:var(--green)}
+.fill{background:#fff6cc;color:#5a4700;padding:0 4px}
+.accr{background:var(--mist);border-bottom:1px solid var(--line)}.accr .wrap{display:flex;gap:14px;align-items:center;padding-top:18px;padding-bottom:18px}.accr img{width:34px;flex:none}.accr p{font-size:16px}
+.contact a{color:#fff}
+.call .btn{margin:0 6px 8px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:20;background:var(--blue);color:#fff;font:800 15px Raleway,sans-serif;padding:12px 18px;border-radius:30px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.fab:hover{background:#1747b8}
+footer{background:#08143a;color:#b9c8ee;padding:26px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){
+.hero .wrap,.about,.contact{grid-template-columns:1fr}
+.grid3,.prods,.serve{grid-template-columns:1fr 1fr}
+.steps{grid-template-columns:1fr 1fr}
+.top .addr{display:none}
+}
+@media(max-width:560px){
+.grid3,.prods,.serve,.steps,.vals{grid-template-columns:1fr}
+nav{display:none}
+section{padding:52px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
 
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+<header class="top">
+ <div class="wrap">
+  <a href="#top"><img src="assets/images/logo.png" alt="EVSAFE Engineering Services"></a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#products">Products</a><a href="#how">How it works</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="info"><span class="addr">Imus, Cavite · Angat, Bulacan</span><a class="phone" href="tel:+639761517918">0976 151 7918</a></div>
+ </div>
+</header>
 
+<main id="top">
+<div class="hero">
+ <div class="wrap">
+  <div>
+   <h1>Charged with innovation. Engineered for safety.</h1>
+   <p>We supply, install, test and maintain EV chargers for Filipino homes, businesses and dealerships, from the first site visit to long-term support.</p>
+   <div class="acts"><a class="btn" href="#contact">Request a quote</a><a class="btn ghost" href="#products">See our chargers</a></div>
+   <img class="shot" src="assets/images/products-trio.png" alt="EVSAFE portable, wall-mounted and pedestal EV chargers" width="497" height="337">
+  </div>
+  <form class="card" id="heroForm" aria-labelledby="hf">
+   <h2 id="hf">Get a free quote</h2>
+   <label>Your name<input name="name" required autocomplete="name"></label>
+   <label>Mobile number<input name="phone" type="tel" required autocomplete="tel"></label>
+   <label>What do you need?
+    <select name="need" required>
+     <option value="">Choose one</option>
+     <option>Home charger</option>
+     <option>Business or commercial charging</option>
+     <option>Dealership partnership</option>
+     <option>Maintenance or technical support</option>
+     <option>Painting, waterproofing or coating</option>
+    </select></label>
+   <label>City or area<input name="city" autocomplete="address-level2"></label>
+   <button class="btn" type="submit">Send my request</button>
+   <p class="note">We reply with advice and a quotation for your site.</p>
+  </form>
+ </div>
+</div>
 
-    <!-- ===============================================-->
-    <!--    Document Title-->
-    <!-- ===============================================-->
-    <title>Masarap | Your Online Carinderia &amp; Official Website</title>
+<div class="trust"><div class="wrap">
+ <span><img src="assets/icons/navy/safe.svg" alt="">Safe solutions</span>
+ <span><img src="assets/icons/navy/reliable.svg" alt="">Reliable performance</span>
+ <span><img src="assets/icons/navy/affordable.svg" alt="">Affordable for everyone</span>
+</div></div>
 
+<div class="accr"><div class="wrap"><img src="assets/icons/green/testing.svg" alt=""><p><strong>DOE-accredited EV charging provider.</strong> EVSAFE is accredited by the Department of Energy as an EVCS Provider, both Service and Supplier, at National Accreditation Level.</p></div></div>
 
-    <!-- ===============================================-->
-    <!--    Favicons-->
-    <!-- ===============================================-->
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicons/favicon-16x16.png">
-    <link rel="shortcut icon" type="image/x-icon" href="assets/img/favicons/favicon.ico">
-    <link rel="manifest" href="assets/img/favicons/manifest.json">
-    <meta name="msapplication-TileImage" content="assets/img/favicons/msti.png">
-    <meta name="theme-color" content="#ffffff">
+<section id="services"><div class="wrap">
+ <div class="head c"><h2>Complete support for safer EV charging</h2><p>One team for the charger, the electrical work, and the care that keeps it running.</p></div>
+ <div class="grid3">
+  <div class="svc"><div class="dot"><img src="assets/icons/navy/ev-charging.svg" alt=""></div><div><h3>EV charging solutions</h3><p>End-to-end charging for homes, businesses and automotive partners, including supply of residential and commercial chargers.</p></div></div>
+  <div class="svc"><div class="dot"><img src="assets/icons/navy/site-assessment.svg" alt=""></div><div><h3>Site assessment and electrical design</h3><p>Thorough site evaluation, system sizing and a custom electrical design for a safe, efficient installation.</p></div></div>
+  <div class="svc"><div class="dot"><img src="assets/icons/navy/support.svg" alt=""></div><div><h3>Technical and after-sales support</h3><p>Consultation, diagnostics, repairs, software updates and customer assistance whenever you need it.</p></div></div>
+  <div class="svc"><div class="dot"><img src="assets/icons/navy/maintenance.svg" alt=""></div><div><h3>Preventive maintenance and troubleshooting</h3><p>Regular maintenance and fast troubleshooting to keep your charging system running reliably.</p></div></div>
+  <div class="svc"><div class="dot"><img src="assets/icons/navy/testing.svg" alt=""></div><div><h3>Testing and commissioning</h3><p>Comprehensive testing and commissioning to confirm optimum performance and safety.</p></div></div>
+  <div class="svc"><div class="dot g"><img src="assets/icons/navy/coating.svg" alt=""></div><div><h3>Painting, waterproofing and protective coatings</h3><p>Roof, interior and exterior painting, waterproofing and durable protective coatings.</p></div></div>
+ </div>
+</div></section>
 
+<section id="products" class="dark"><div class="wrap">
+ <div class="head"><h2>Chargers for every need</h2><p>Four charger types, customized to your connector standard and site.</p></div>
+ <div class="prods">
+  <article class="prod"><img src="assets/images/product-portable-charger.png" alt="Portable EV charger" loading="lazy"><div><h3>Portable EV charger</h3><p>Charging convenience wherever you go. Portable, lightweight, and good for travel and emergencies.</p></div></article>
+  <article class="prod"><img src="assets/images/product-ac-home-charger.png" alt="AC home charger" loading="lazy"><div><h3>AC home charger</h3><p>Reliable, convenient home charging that is smart, safe and efficient.</p></div></article>
+  <article class="prod"><img src="assets/images/product-pedestal-ac-charger.png" alt="Pedestal AC charger" loading="lazy"><div><h3>Pedestal AC charger</h3><p>Durable and versatile for businesses and public areas, with flexible installation.</p></div></article>
+  <article class="prod"><img src="assets/images/product-dc-fast-charger.png" alt="DC fast charger" loading="lazy"><div><h3>DC fast charger</h3><p>High-speed charging for businesses and public areas, built for a faster tomorrow.</p></div></article>
+ </div>
+ <p class="plugs-h">Connector types we can customize</p>
+ <div class="plugs"><img src="assets/images/plug-standards.png" alt="AC: Type 1, Type 2, GB/T AC. DC fast charge: CHAdeMO, CCS1, CCS2, GB/T DC" loading="lazy"></div>
+</div></section>
 
-    <!-- ===============================================-->
-    <!--    Stylesheets-->
-    <!-- ===============================================-->
-    <link href="assets/css/theme.css" rel="stylesheet" />
+<section><div class="wrap">
+ <div class="head c"><h2>Who we serve</h2></div>
+ <div class="serve">
+  <div><img src="assets/icons/green/home.svg" alt=""><h3>Homes</h3><p>EV owners and residential communities.</p></div>
+  <div><img src="assets/icons/green/building.svg" alt=""><h3>Businesses</h3><p>Commercial establishments and public areas.</p></div>
+  <div><img src="assets/icons/green/car.svg" alt=""><h3>Dealerships</h3><p>Automotive dealerships and partners.</p></div>
+  <div><img src="assets/icons/green/who-we-serve.svg" alt=""><h3>Communities</h3><p>Across the Philippines.</p></div>
+ </div>
+</div></section>
 
-  </head>
+<section id="how" style="background:var(--mist)"><div class="wrap">
+ <div class="head"><h2>How it works</h2><p>From first call to a working charger, in five steps.</p></div>
+ <ol class="steps" style="padding:0">
+  <li><h3>Consult</h3><p>Tell us about your vehicle, site and budget.</p></li>
+  <li><h3>Assess</h3><p>We inspect the site and size the electrical system.</p></li>
+  <li><h3>Install</h3><p>Professional installation by our engineers.</p></li>
+  <li><h3>Test</h3><p>Full testing and commissioning for safety.</p></li>
+  <li><h3>Support</h3><p>Maintenance, repairs and updates after handover.</p></li>
+ </ol>
+</div></section>
 
+<section id="about"><div class="wrap about">
+ <div>
+  <h2 style="font-size:clamp(28px,3.6vw,40px);margin-bottom:16px">Clean, affordable EV charging for every Filipino</h2>
+  <p>EVSAFE Engineering Services provides end-to-end EV charging and engineering solutions for Filipino homes, businesses and automotive partners.</p>
+  <p>We supply premium EV chargers, deliver expert technical and after-sales support, and offer engineering and coating services to keep electric mobility infrastructure safe, reliable and future-ready across the Philippines.</p>
+  <h3 style="margin:22px 0 10px">Our core values</h3>
+  <ul class="vals"><li>Integrity and responsible business</li><li>Safety and service quality</li><li>Sustainability and innovation</li><li>Continuous improvement</li><li>Dependable customer support</li></ul>
+ </div>
+ <div class="mv">
+  <div><h3><img src="assets/icons/green/mission.svg" alt="">Our mission</h3><p>To deliver innovative, cost-efficient EV charging products and engineering services, backed by quality workmanship and reliable technical support, helping Filipino families and businesses adopt cleaner mobility.</p></div>
+  <div><h3><img src="assets/icons/green/vision.svg" alt="">Our vision</h3><p>To be the Philippines' trusted partner in electric mobility through safe, affordable and intelligent EV solutions.</p></div>
+ </div>
+</div></section>
 
-  <body>
+<section class="call"><div class="wrap">
+ <h2>Talk to our team</h2>
+ <p>Product questions, installation, maintenance or a quotation for your project.</p>
+ <a class="phone" href="tel:+639761517918">0976 151 7918</a>
+ <a class="btn" href="#contact">Send us a message</a> <a class="btn ghost" href="https://m.me/EVSafeEngineeringServices" target="_blank" rel="noopener">Message us on Messenger</a>
+</div></section>
 
-    <!-- ===============================================-->
-    <!--    Main Content-->
-    <!-- ===============================================-->
-    <main class="main" id="top">
-      <nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top" data-navbar-on-scroll="data-navbar-on-scroll">
-        <div class="container"><a class="navbar-brand d-inline-flex" href="index.html"><img class="d-inline-block" src="assets/img/gallery/6.png" alt="logo" /><span class="fw-bold text-danger fs-4  ms-2 ">Masarap</span></a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"> </span></button>
-          <div class="collapse navbar-collapse border-top border-lg-0 my-2 mt-lg-0" id="navbarSupportedContent">
-            <div class="mx-auto pt-5 pt-lg-0 d-block d-lg-none d-xl-block">
-              <p class="mb-0 fw-bold text-lg-center">Deliver to: <i class="fas fa-map-marker-alt text-warning mx-2"></i><span class="fw-normal">Current Location </span><span>One Ayala, Ayala Avenue Makati City</span></p>
-            </div>
-            <form class="d-flex mt-4 mt-lg-0 ms-lg-auto ms-xl-0">
-              <div class="input-group-icon pe-2"><i class="fas fa-search input-box-icon text-primary"></i>
-                <input class="form-control border-0 input-box bg-100" type="search" placeholder="Search Food" aria-label="Search" />
-              </div>
-              <button class="btn btn-white shadow-warning text-warning" type="submit"> <i class="fas fa-user me-2"></i>Login</button>
-            </form>
-          </div>
-        </div>
-      </nav>
-      <section class="py-5 overflow-hidden bg-primary" id="home">
-        <div class="container">
-          <div class="row flex-center">
-            <div class="col-md-5 col-lg-6 order-0 order-md-1 mt-8 mt-md-0"><a class="img-landing-banner" href="#!"><img class="img-fluid" src="assets/img/gallery/sariwa.png" alt="hero-header" /></a></div>
-            <div class="col-md-7 col-lg-6 py-8 text-md-start text-center">
-              <h1 class="display-1 fs-md-5 fs-lg-6 fs-xl-8 text-light">San Ba Masarap?</h1>
-              <h1 class="text-800 mb-5 fs-4">Tara! The next affordable,healthy and masarap lunch is a few clicks a way <br class="d-none d-xxl-block" /> Ano G?</h1>
-              <div class="card w-xxl-75">
-                <div class="card-body">
-                  <nav>
-                    <div class="nav nav-tabs" id="nav-tab" role="tablist">
-                      <button class="nav-link active mb-3" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true"><i class="fas fa-motorcycle me-2"></i>Delivery</button>
-                      <button class="nav-link mb-3" id="nav-profile-tab" data-bs-toggle="tab" data-bs-target="#nav-profile" type="button" role="tab" aria-controls="nav-profile" aria-selected="false"><i class="fas fa-shopping-bag me-2"></i>Pickup</button>
-                    </div>
-                  </nav>
-                  <div class="tab-content mt-3" id="nav-tabContent">
-                    <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab">
-                      <form class="row gx-2 gy-2 align-items-center">
-                        <div class="col">
-                          <div class="input-group-icon"><i class="fas fa-map-marker-alt text-danger input-box-icon"></i>
-                            <label class="visually-hidden" for="inputDelivery">Address</label>
-                            <input class="form-control input-box form-foodwagon-control" id="inputDelivery" type="text" placeholder="Enter Your Address" />
-                          </div>
-                        </div>
-                        <div class="d-grid gap-3 col-sm-auto">
-                          <button class="btn btn-danger" type="submit">Find Food</button>
-                        </div>
-                      </form>
-                    </div>
-                    <div class="tab-pane fade" id="nav-profile" role="tabpanel" aria-labelledby="nav-profile-tab">
-                      <form class="row gx-4 gy-2 align-items-center">
-                        <div class="col">
-                          <div class="input-group-icon"><i class="fas fa-map-marker-alt text-danger input-box-icon"></i>
-                            <label class="visually-hidden" for="inputPickup">Address</label>
-                            <input class="form-control input-box form-foodwagon-control" id="inputPickup" type="text" placeholder="Enter Your Address" />
-                          </div>
-                        </div>
-                        <div class="d-grid gap-3 col-sm-auto">
-                          <button class="btn btn-danger" type="submit">Find Food</button>
-                        </div>
-                      </form>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+<!-- Testimonials: add a section here once you have real customer quotes. -->
 
+<section id="contact" class="dark"><div class="wrap contact">
+ <div>
+  <h2 style="margin-bottom:12px">Let's build safer, smarter EV charging together</h2>
+  <p style="color:#b9c8ee;margin-bottom:26px">Reach out for product inquiries, installation, maintenance, engineering quotations and technical support. We serve homes, businesses and communities across the Philippines.</p>
+  <ul>
+   <li><img src="assets/icons/navy/coverage.svg" alt=""><span>Imus, Cavite and Angat, Bulacan</span></li>
+   <li><img src="assets/icons/navy/phone.svg" alt=""><a href="tel:+639761517918">0976 151 7918</a></li>
+   <li><img src="assets/icons/navy/email.svg" alt=""><a href="mailto:evsafeengineeringservices@gmail.com">evsafeengineeringservices@gmail.com</a></li>
+   <li><img src="assets/icons/navy/inquiries.svg" alt=""><a href="https://www.facebook.com/EVSafeEngineeringServices" target="_blank" rel="noopener">EV Safe Engineering Services on Facebook</a></li>
+  </ul>
+  <p style="color:#b9c8ee">Services available across the Philippines. Contact us to check availability in your area.</p>
+  <p style="margin-top:20px"><a class="btn" href="https://m.me/EVSafeEngineeringServices" target="_blank" rel="noopener" style="color:#fff">Message us on Messenger</a></p>
+ </div>
+ <form class="card" id="mainForm" aria-labelledby="mf">
+  <h2 id="mf">Send a message</h2>
+  <label>Name<input name="name" required autocomplete="name"></label>
+  <label>Mobile number<input name="phone" type="tel" required autocomplete="tel"></label>
+  <label>Email<input name="email" type="email" autocomplete="email"></label>
+  <label>How can we help?<textarea name="message" rows="4" required></textarea></label>
+  <button class="btn" type="submit">Send message</button>
+ </form>
+</div></section>
+</main>
 
-      <!-- ============================================-->
-      <!-- <section> begin ============================-->
-      <section class="py-0">
+<footer><div class="wrap"><span>© 2026 EVSAFE Engineering Services</span><span>Together, we build a cleaner and brighter Philippines.</span></div></footer>
 
-        <div class="container">
-              <div class="col-lg-6 text-center mx-auto mb-3 mb-md-5 mt-4">
-                <h5 class="fw-bold text-danger fs-3 fs-lg-5 lh-sm my-6">Our Menu For Friday</h5>
-              </div>
-          <div class="row h-100 gx-2 mt-7">
-            <div class="col-sm-6 col-lg-3 mb-3 mb-md-0 h-100 pb-4">
-              <div class="card card-span h-100">
-                <div class="position-relative"> <img class="img-fluid rounded-3 w-100" src="assets/img/gallery/adbby.jpg" alt="..." />
-                  <div class="card-actions">
-                    <div class="badge badge-foodwagon bg-primary p-4">
-                      <div class="d-flex flex-between-center">
-                        <div class="text-white fs-7">150</div>
-                        <div class="d-block text-white fs-2">.00 <br />
-                          <div class="fw-normal fs-1 mt-2">Php</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-body px-0">
-                  <h5 class="fw-bold text-1000 text-truncate">Pork Adobo with Sauce</h5><span class="badge bg-soft-danger py-2 px-3"><span class="fs-1 text-danger">1 Ulam + 1 gulay + kanin</span></span>
-                </div><a class="stretched-link" href="#"></a>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-3 mb-3 mb-md-0 h-100 pb-4">
-              <div class="card card-span h-100">
-                <div class="position-relative"> <img class="img-fluid rounded-3 w-100" src="assets/img/gallery/adb.png" alt="..." />
-                  <div class="card-actions">
-                    <div class="badge badge-foodwagon bg-primary p-4">
-                      <div class="d-flex flex-between-center">
-                        <div class="text-white fs-7">150</div>
-                        <div class="d-block text-white fs-2">.00 <br />
-                          <div class="fw-normal fs-1 mt-2">Php</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-body px-0">
-                  <h5 class="fw-bold text-1000 text-truncate">Grilled Chicken Adobo</h5><span class="badge bg-soft-danger py-2 px-3"><span class="fs-1 text-danger">BusogMeal Combo</span></span>
-                </div><a class="stretched-link" href="#"></a>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-3 mb-3 mb-md-0 h-100 pb-4">
-              <div class="card card-span h-100">
-                <div class="position-relative"> <img class="img-fluid rounded-3 w-100" src="assets/img/gallery/apl.png" alt="..." />
-                  <div class="card-actions">
-                    <div class="badge badge-foodwagon bg-primary p-4">
-                      <div class="d-flex flex-between-center">
-                        <div class="text-white fs-7">100</div>
-                        <div class="d-block text-white fs-2">.00 <br />
-                          <div class="fw-normal fs-1 mt-2">Php</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-body px-0">
-                  <h5 class="fw-bold text-1000 text-truncate">Stir Fried Ampalaya</h5><span class="badge bg-soft-danger py-2 px-3"><span class="fs-1 text-danger">BusogMeal Combo</span></span>
-                </div><a class="stretched-link" href="#"></a>
-              </div>
-            </div>
-            <div class="col-sm-6 col-lg-3 mb-3 mb-md-0 h-100 pb-4">
-              <div class="card card-span h-100">
-                <div class="position-relative"> <img class="img-fluid rounded-3 w-100" src="assets/img/gallery/cald.png" alt="..." />
-                  <div class="card-actions">
-                    <div class="badge badge-foodwagon bg-primary p-4">
-                      <div class="d-flex flex-between-center">
-                        <div class="text-white fs-7">100</div>
-                        <div class="d-block text-white fs-2">.00 <br />
-                          <div class="fw-normal fs-1 mt-2">Php</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div class="card-body px-0">
-                  <h5 class="fw-bold text-1000 text-truncate">Beef Brisket Caldereta</h5><span class="badge bg-soft-danger py-2 px-3"><span class="fs-1 text-danger">BusogMeal Combo</span></span>
-                </div><a class="stretched-link" href="#"></a>
-              </div>
-            </div>
-          </div>
-        </div><!-- end of .container-->
-
-      </section>
-      <!-- <section> close ============================-->
-      <!-- ============================================-->
-
-
-
-
-      <!-- ============================================-->
-      <!-- <section> begin ============================-->
-      <section class="py-0 bg-primary-gradient">
-
-        <div class="container">
-          <div class="row justify-content-center g-0">
-            <div class="col-xl-9">
-              <div class="col-lg-6 text-center mx-auto mb-3 mb-md-5 mt-4">
-                <h5 class="fw-bold text-danger fs-3 fs-lg-5 lh-sm my-6">Our definition of Masarap</h5>
-              </div>
-              <div class="row">
-                <div class="col-sm-6 col-md-3 mb-6">
-                  <div class="text-center"><img class="shadow-icon" src="assets/img/gallery/x2.png" height="112" alt="..." />
-                    <h5 class="mt-4 fw-bold">Affordable</h5>
-                    <p class="mb-md-0">Theres always a right meal for your budget and still change enough for desert.</p>
-                  </div>
-                </div>
-                <div class="col-sm-6 col-md-3 mb-6">
-                  <div class="text-center"><img class="shadow-icon" src="assets/img/gallery/x1.png" height="112" alt="..." />
-                    <h5 class="mt-4 fw-bold">Fast</h5>
-                    <p class="mb-md-0">Fresh from Pan food in less than 15 minutes.Cooking done quickly.</p>
-                  </div>
-                </div>
-                <div class="col-sm-6 col-md-3 mb-6">
-                  <div class="text-center"><img class="shadow-icon" src="assets/img/gallery/x4.png" height="112" alt="..." />
-                    <h5 class="mt-4 fw-bold">Fresh</h5>
-                    <p class="mb-md-0">Using the fresh from farm ingredients to create pan fresh hot food, always. Less Process, More Organic.</p>
-                  </div>
-                </div>
-                <div class="col-sm-6 col-md-3 mb-6">
-                  <div class="text-center"><img class="shadow-icon" src="assets/img/gallery/x3.png" height="112" alt="..." />
-                    <h5 class="mt-4 fw-bold">Healthy</h5>
-                    <p class="mb-md-0">Offering fruits, vegetables that are aimed at making you productive, enegize and rejuvinated for the next half of your shift.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div><!-- end of .container-->
-
-      </section>
-      <!-- <section> close ============================-->
-      <!-- ============================================-->
-
-
-
-
-      <!-- ============================================-->
-      <!-- <section> begin ============================-->
-      <section class="py-4 overflow-hidden">
-
-        <div class="container">
-          <div class="row h-100">
-            <div class="col-lg-7 mx-auto text-center mt-7 mb-5">
-                <h5 class="fw-bold text-danger fs-3 fs-lg-5 lh-sm my-6">Our Weekly Menu</h5>
-            </div>
-            <div class="col-12">
-              <div class="carousel slide" id="carouselPopularItems" data-bs-touch="false" data-bs-interval="false">
-                <div class="carousel-inner">
-                  <div class="carousel-item active" data-bs-interval="10000">
-                    <div class="row gx-3 h-100 align-items-center">
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Cheese Burger</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Burger Arena</span></div><span class="text-1000 fw-bold">$3.88</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Toffe's Cake</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Top Sticks</span></div><span class="text-1000 fw-bold">$4.00</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Dancake</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Cake World</span></div><span class="text-1000 fw-bold">$1.99</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Crispy Sandwitch</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Fastfood Dine</span></div><span class="text-1000 fw-bold">$3.00</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Thai Soup</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Foody Man</span></div><span class="text-1000 fw-bold">$2.79</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="carousel-item" data-bs-interval="5000">
-                    <div class="row gx-3 h-100 align-items-center">
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Cheese Burger</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Burger Arena</span></div><span class="text-1000 fw-bold">$3.88</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Toffe's Cake</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Top Sticks</span></div><span class="text-1000 fw-bold">$4.00</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Dancake</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Cake World</span></div><span class="text-1000 fw-bold">$1.99</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Crispy Sandwitch</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Fastfood Dine</span></div><span class="text-1000 fw-bold">$3.00</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Thai Soup</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Foody Man</span></div><span class="text-1000 fw-bold">$2.79</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="carousel-item" data-bs-interval="3000">
-                    <div class="row gx-3 h-100 align-items-center">
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Cheese Burger</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Burger Arena</span></div><span class="text-1000 fw-bold">$3.88</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Toffe's Cake</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Top Sticks</span></div><span class="text-1000 fw-bold">$4.00</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Dancake</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Cake World</span></div><span class="text-1000 fw-bold">$1.99</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Crispy Sandwitch</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Fastfood Dine</span></div><span class="text-1000 fw-bold">$3.00</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Thai Soup</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Foody Man</span></div><span class="text-1000 fw-bold">$2.79</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="carousel-item">
-                    <div class="row gx-3 h-100 align-items-center">
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Cheese Burger</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Burger Arena</span></div><span class="text-1000 fw-bold">$3.88</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Toffe's Cake</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Top Sticks</span></div><span class="text-1000 fw-bold">$4.00</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Dancake</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Cake World</span></div><span class="text-1000 fw-bold">$1.99</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Crispy Sandwitch</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Fastfood Dine</span></div><span class="text-1000 fw-bold">$3.00</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                      <div class="col-sm-6 col-md-4 col-xl mb-5 h-100">
-              <div class="card card-span h-100 text-white rounded-3"><img class="img-fluid rounded-3 h-100" src="assets/img/gallery/food-world.png" alt="..." />
-                <div class="card-img-overlay ps-0"><span class="badge bg-danger p-2 ms-3"><i class="fas fa-tag me-2 fs-0"></i><span class="fs-0">20% off</span></span><span class="badge bg-primary ms-2 me-1 p-2"><i class="fas fa-clock me-1 fs-0"></i><span class="fs-0">Fast</span></span></div>
-                          <div class="card-body ps-0">
-                            <h5 class="fw-bold text-1000 text-truncate mb-1">Thai Soup</h5>
-                            <div><span class="text-warning me-2"><i class="fas fa-map-marker-alt"></i></span><span class="text-primary">Foody Man</span></div><span class="text-1000 fw-bold">$2.79</span>
-                          </div>
-                        </div>
-                        <div class="d-grid gap-2"><a class="btn btn-lg btn-danger" href="#!" role="button">Order now</a></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <button class="carousel-control-prev carousel-icon" type="button" data-bs-target="#carouselPopularItems" data-bs-slide="prev"><span class="carousel-control-prev-icon hover-top-shadow" aria-hidden="true"></span><span class="visually-hidden">Previous</span></button>
-                <button class="carousel-control-next carousel-icon" type="button" data-bs-target="#carouselPopularItems" data-bs-slide="next"><span class="carousel-control-next-icon hover-top-shadow" aria-hidden="true"></span><span class="visually-hidden">Next </span></button>
-              </div>
-            </div>
-          </div>
-        </div><!-- end of .container-->
-
-      </section>
-      <!-- <section> close ============================-->
-      <!-- ============================================-->
-
-      <!-- ============================================-->
-      <!-- <section> begin ============================-->
-      </section>
-      <!-- <section> close ============================-->
-      <!-- ============================================-->
-
-
-      <section>
-        <div class="bg-holder" style="background-image:url(assets/img/gallery/cta-one-bg.png);background-position:center;background-size:cover;">
-        </div>
-        <!--/.bg-holder-->
-
-        <div class="container">
-          <div class="row justify-content-center">
-            <div class="col-xxl-10">
-              <div class="card card-span shadow-warning" style="border-radius: 35px;">
-                <div class="card-body py-5">
-                  <div class="row justify-content-evenly">
-                    <div class="col-md-3">
-                      <div class="d-flex d-md-block d-xl-flex justify-content-evenly justify-content-lg-between"><img src="assets/img/icons/discounts.png" width="100" alt="..." />
-                        <div class="d-flex d-lg-block d-xl-flex flex-center">
-                          <h2 class="fw-bolder text-1000 mb-0 text-gradient">Daily<br class="d-none d-md-block" />Discounts </h2>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-3 hr-vertical">
-                      <div class="d-flex d-md-block d-xl-flex justify-content-evenly justify-content-lg-between"><img src="assets/img/icons/live-tracking.png" width="100" alt="..." />
-                        <div class="d-flex d-lg-block d-xl-flex flex-center">
-                          <h2 class="fw-bolder text-1000 mb-0 text-gradient">Live Tracking</h2>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-3 hr-vertical">
-                      <div class="d-flex d-md-block d-xl-flex justify-content-evenly justify-content-lg-between"><img src="assets/img/icons/quick-delivery.png" width="100" alt="..." />
-                        <div class="d-flex d-lg-block d-xl-flex flex-center">
-                          <h2 class="fw-bolder text-1000 mb-0 text-gradient">Quick Delivery </h2>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row flex-center mt-md-8">
-            <div class="col-lg-5 d-none d-lg-block" style="margin-bottom: -122px;"> <img class="w-100" src="assets/img/gallery/phone-cta-one.png" alt="..." /></div>
-            <div class="col-lg-5 mt-7 mt-md-0">
-              <h1 class="text-primary">Install the app</h1>
-              <p>It's never been easier to order food. Look for the finest <br class="d-none d-xl-block" />discounts and you'll be lost in a world of delectable food.</p><a class="pe-2" href="https://www.apple.com/app-store/" target="_blank"><img src="assets/img/gallery/app-store.svg" width="160" alt="" /></a><a href="https://play.google.com/store/apps" target="_blank"><img src="assets/img/gallery/google-play.svg" width="160" alt="" /></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- ============================================-->
-      <!-- <section> begin ============================-->
-      <section class="pb-5 pt-8">
-
-        <div class="container">
-          <div class="row">
-            <div class="col-12">
-              <div class="card card-span mb-3 shadow-lg">
-                <div class="card-body py-0">
-                  <div class="row justify-content-center">
-                    <div class="col-md-5 col-xl-7 col-xxl-8 g-0 order-0 order-md-1"><img class="img-fluid w-100 fit-cover h-100 rounded-top rounded-md-end rounded-md-top-0" src="assets/img/gallery/v.jpg" alt="..." /></div>
-                    <div class="col-md-7 col-xl-5 col-xxl-4 p-4 p-lg-5">
-                      <h1 class="card-title mt-xl-5 mb-4">Our Journey towards<span class="text-primary"> Masarap</span></h1>
-                      <p class="fs-1">We tell our average Filipino Salaryman journey into amplifying the reach of carenderias and make every filipino food the gourmet experience for a good price.</p>
-                      <div class="d-grid bottom-0"><a class="btn btn-lg btn-primary mt-xl-6" href="#!">Know More<i class="fas fa-chevron-right ms-2"></i></a></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div><!-- end of .container-->
-
-      </section>
-      <!-- <section> close ============================-->
-      <!-- ============================================-->
-
-
-      <section class="py-0">
-        <div class="bg-holder" style="background-image:url(assets/img/gallery/cta-two-bg.png);background-position:center;background-size:cover;">
-        </div>
-        <!--/.bg-holder-->
-
-        <div class="container">
-          <div class="row flex-center">
-            <div class="col-xxl-9 py-7 text-center">
-              <h1 class="fw-bold mb-4 text-white fs-6">Tara G! Kainan Na<br />Join us in Masarap </h1><a class="btn btn-danger" href="#"> PROCEED TO ORDER<i class="fas fa-chevron-right ms-2"></i></a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- ============================================-->
-      <!-- <section> begin ============================-->
-      <section class="py-0 pt-7 bg-1000">
-
-        <div class="container">
-          <hr class="text-900" />
-          <div class="row">
-            <div class="col-6 col-md-4 col-lg-3 col-xxl-2 mb-3">
-              <h5 class="lh-lg fw-bold text-white">COMPANY</h5>
-              <ul class="list-unstyled mb-md-4 mb-lg-0">
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">About Us</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Team</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Careers</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">blog</a></li>
-              </ul>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3 col-xxl-2 col-lg-3 mb-3">
-              <h5 class="lh-lg fw-bold text-white">CONTACT</h5>
-              <ul class="list-unstyled mb-md-4 mb-lg-0">
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Help &amp; Support</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Partner with us </a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Ride with us</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Ride with us</a></li>
-              </ul>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3 col-xxl-2 mb-3">
-              <h5 class="lh-lg fw-bold text-white">LEGAL</h5>
-              <ul class="list-unstyled mb-md-4 mb-lg-0">
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Terms &amp; Conditions</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Refund &amp; Cancellation</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Privacy Policy</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Cookie Policy</a></li>
-              </ul>
-            </div>
-            <div class="col-6 col-md-4 col-lg-3 col-xxl-2 mb-3">
-              <h5 class="lh-lg fw-bold text-white">LEGAL</h5>
-              <ul class="list-unstyled mb-md-4 mb-lg-0">
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Terms &amp; Conditions</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Refund &amp; Cancellation</a></li>
-                <li class="lh-lg"><a class="text-200 text-decoration-none" href="#!">Privacy Policy</a></li>
-              </ul>
-            </div>
-            <div class="col-12 col-md-8 col-lg-6 col-xxl-4">
-              <h5 class="lh-lg fw-bold text-500">FOLLOW US</h5>
-              <div class="text-start my-3"> <a href="#!">
-                  <svg class="svg-inline--fa fa-instagram fa-w-14 fs-2 me-2" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="instagram" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
-                    <path fill="#BDBDBD" d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path>
-                  </svg></a><a href="#!">
-                  <svg class="svg-inline--fa fa-facebook fa-w-16 fs-2 mx-2" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="facebook" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                    <path fill="#BDBDBD" d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"></path>
-                  </svg></a><a href="#!">
-                  <svg class="svg-inline--fa fa-twitter fa-w-16 fs-2 mx-2" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="twitter" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-                    <path fill="#BDBDBD" d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path>
-                  </svg></a></div>
-              <h3 class="text-500 my-4">Receive exclusive offers and <br />discounts in your mailbox</h3>
-              <div class="row input-group-icon mb-5">
-                <div class="col-auto"><i class="fas fa-envelope input-box-icon text-500 ms-3"></i>
-                  <input class="form-control input-box bg-800 border-0" type="email" placeholder="Enter Email" aria-label="email" />
-                </div>
-                <div class="col-auto">
-                  <button class="btn btn-primary" type="submit">Subscribe</button>
-                </div>
-              </div>
-            </div>
-          </div>
-          <hr class="border border-800" />
-          <div class="row flex-center pb-3">
-            <div class="col-md-6 order-0">
-              <p class="text-200 text-center text-md-start">All rights Reserved &copy; Your Company, 2021</p>
-            </div>
-            <div class="col-md-6 order-1">
-              <p class="text-200 text-center text-md-end"> Made with&nbsp;
-                <svg class="bi bi-suit-heart-fill" xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="#FFB30E" viewBox="0 0 16 16">
-                  <path d="M4 1c2.21 0 4 1.755 4 3.92C8 2.755 9.79 1 12 1s4 1.755 4 3.92c0 3.263-3.234 4.414-7.608 9.608a.513.513 0 0 1-.784 0C3.234 9.334 0 8.183 0 4.92 0 2.755 1.79 1 4 1z"></path>
-                </svg>&nbsp;by&nbsp;<a class="text-200 fw-bold" href="https://themewagon.com/" target="_blank">ThemeWagon </a>
-              </p>
-            </div>
-          </div>
-        </div><!-- end of .container-->
-
-      </section>
-      <!-- <section> close ============================-->
-      <!-- ============================================-->
-
-
-    </main>
-    <!-- ===============================================-->
-    <!--    End of Main Content-->
-    <!-- ===============================================-->
-
-
-
-
-    <!-- ===============================================-->
-    <!--    JavaScripts-->
-    <!-- ===============================================-->
-    <script src="vendors/@popperjs/popper.min.js"></script>
-    <script src="vendors/bootstrap/bootstrap.min.js"></script>
-    <script src="vendors/is/is.min.js"></script>
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=window.scroll"></script>
-    <script src="vendors/fontawesome/all.min.js"></script>
-    <script src="assets/js/theme.js"></script>
-
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@200;300;400;600;700;900&amp;display=swap" rel="stylesheet">
-  </body>
-
+<script>
+// Set your real email here. Forms open the visitor's email app with the details filled in.
+// For automatic delivery, point the forms at a form service (e.g. Formspree) instead.
+var EMAIL = "evsafeengineeringservices@gmail.com";
+["heroForm","mainForm"].forEach(function(id){
+  document.getElementById(id).addEventListener("submit",function(e){
+    e.preventDefault();
+    var d=new FormData(e.target),body=[];
+    d.forEach(function(v,k){if(v)body.push(k+": "+v)});
+    location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("EVSAFE website request")+"&body="+encodeURIComponent(body.join("\n"));
+  });
+});
+</script>
+<a class="fab" href="https://m.me/EVSafeEngineeringServices" target="_blank" rel="noopener">Message us on Messenger</a>
+</body>
 </html>
